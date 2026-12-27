@@ -497,6 +497,7 @@ public void ShowFramelessDialog()
 | 右侧箭头 | `ChevronDownGeometry` 共用几何，`Margin="0,0,10,0"` |
 | 悬停 | 触发器底变 `ControlHoverBackgroundBrush` |
 | 聚焦 | 描边变 `AccentBrush` |
+| 选中项显示 | `ContentSite` 绑 `SelectionBoxItemTemplate` + `ItemTemplateSelector`；`DisplayMemberPath`、`ItemTemplate`、`ItemTemplateSelector` 三种写法选中框都能正确显示 |
 
 **`ComboBoxItem`** 也有隐式样式：`MinHeight`/`Height` = `ControlHeight`、悬停与 `IsHighlighted` → `ControlHoverBackgroundBrush`、选中 → `ControlSelectedBackgroundBrush`。
 
