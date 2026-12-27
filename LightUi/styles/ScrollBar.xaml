@@ -10,7 +10,7 @@
                     <Border
                         Margin="2"
                         Background="{DynamicResource ScrollBackgroundBrush}"
-                        CornerRadius="{DynamicResource ControlCornerRadius}" />
+                        CornerRadius="{DynamicResource ScrollBarThumbCornerRadius}" />
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
@@ -76,6 +76,8 @@
         无角落填充的 ScrollViewer 模板：系统默认模板在横竖滚动条交汇处放了一个
         Rectangle（SystemColors.ControlBrush），两轴都出滚动条时就是右下角那个小方块。
         这里把横条放在第 0 列，右下角留空，不再画填充块。
+        内容区横跨两列两行：滚动条叠在右侧/底部 Padding 留白上，不占内容宽度，
+        出现/消失时内容区宽度不跳变（同 ModernWpf）。右侧 Padding 需 ≥ ScrollBarThickness 才不遮内容。
     -->
     <ControlTemplate x:Key="LightUiScrollViewerTemplate" TargetType="{x:Type ScrollViewer}">
         <Border Background="{TemplateBinding Background}" SnapsToDevicePixels="True">
@@ -93,6 +95,8 @@
                     x:Name="PART_ScrollContentPresenter"
                     Grid.Row="0"
                     Grid.Column="0"
+                    Grid.RowSpan="2"
+                    Grid.ColumnSpan="2"
                     CanContentScroll="{TemplateBinding CanContentScroll}"
                     ContentTemplate="{TemplateBinding ContentTemplate}"
                     ContentTemplateSelector="{TemplateBinding ContentTemplateSelector}"

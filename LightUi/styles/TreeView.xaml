@@ -34,7 +34,8 @@
                             VerticalScrollBarVisibility="Auto"
                             Template="{DynamicResource LightUiScrollViewerTemplate}"
                             Focusable="False">
-                            <ItemsPresenter />
+                            <!--  右侧留出 ScrollBarGutter 空白带，垂直滚动条叠在留白上，不压住行背景  -->
+                            <ItemsPresenter Margin="{DynamicResource ScrollBarGutter}" />
                         </ScrollViewer>
                     </Border>
                 </ControlTemplate>

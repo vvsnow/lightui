@@ -18,6 +18,14 @@
     <!--  滚动条厚度：垂直条的 Width/MinWidth 与水平条的 Height/MinHeight 共用这一个值  -->
     <sys:Double x:Key="ScrollBarThickness">12</sys:Double>
 
+    <!--  滚动条滑块胶囊形圆角：滑块宽 = ScrollBarThickness - Thumb.Margin×2（12 - 2×2 = 8），半径取一半 = 4；
+          改 ScrollBarThickness 或 Thumb 的 Margin 时跟着调  -->
+    <CornerRadius x:Key="ScrollBarThumbCornerRadius">4</CornerRadius>
+
+    <!--  ListBox / TreeView 条目右侧给垂直滚动条留出的空白带：宽度与 ScrollBarThickness 保持一致（改一个记得改另一个），
+         让滚动条叠在这条留白上，不压住 ListBoxItem 的悬停/选中底色，条目宽度也不随滚动条出现而跳变  -->
+    <Thickness x:Key="ScrollBarGutter">0,0,12,0</Thickness>
+
     <!--  配合 SnapsToDevicePixels + UseLayoutRounding：缩放非 100% 时不对齐会被抗锯齿糊成两倍宽的灰带  -->
     <sys:Double x:Key="SeparatorThickness">1</sys:Double>
 
