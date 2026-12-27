@@ -32,6 +32,8 @@
     <SolidColorBrush x:Key="ProgressBackgroundBrush" Color="#505050" />
 
     <SolidColorBrush x:Key="ScrollBackgroundBrush" Color="#505050" />
+    <!--  滚动条滑块悬停 / 拖动时的高亮色；浅色主题那份在 Light.xaml  -->
+    <SolidColorBrush x:Key="ScrollHoverBackgroundBrush" Color="#808080" />
 
 
     <SolidColorBrush x:Key="SystemCloseHoverBrush" Color="#D42B1C" />

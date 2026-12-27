@@ -8,9 +8,18 @@
             <Setter.Value>
                 <ControlTemplate TargetType="Thumb">
                     <Border
+                        x:Name="Bd"
                         Margin="2"
                         Background="{DynamicResource ScrollBackgroundBrush}"
                         CornerRadius="{DynamicResource ScrollBarThumbCornerRadius}" />
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Bd" Property="Background" Value="{DynamicResource ScrollHoverBackgroundBrush}" />
+                        </Trigger>
+                        <Trigger Property="IsDragging" Value="True">
+                            <Setter TargetName="Bd" Property="Background" Value="{DynamicResource ScrollHoverBackgroundBrush}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
                 </ControlTemplate>
             </Setter.Value>
         </Setter>

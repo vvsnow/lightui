@@ -130,6 +130,7 @@ ThemeManager.ApplyTheme(ApplicationTheme.Light);
 | `ToggleSwitchThumbBrush` | `#FFFFFF` | `#E5E5E5` | 开关滑块 |
 | `ProgressBackgroundBrush` | `#E0E0E0` | `#505050` | 进度条轨道 |
 | `ScrollBackgroundBrush` | `#E0E0E0` | `#505050` | 滚动条滑块 |
+| `ScrollHoverBackgroundBrush` | `#B8B8B8` | `#808080` | 滚动条滑块悬停 / 拖动高亮 |
 | `SystemCloseHoverBrush` | `#D42B1C` | 同左 | 标题栏关闭键悬停 |
 | `SystemClosePressedBrush` | `#BF2A1E` | 同左 | 标题栏关闭键按下 |
 | `SystemCloseForegroundBrush` | `#FFFFFF` | 同左 | 标题栏关闭键前景 |
@@ -575,7 +576,7 @@ public void ShowFramelessDialog()
 | 项 | 说明 |
 |---|---|
 | 厚度 | `ScrollBarThickness`(12)，垂直取 `Width`/`MinWidth`，水平由 `Orientation=Horizontal` 触发器换成 `Height`/`MinHeight` |
-| 滑块 | `Thumb`，`Margin=2`、色 `ScrollBackgroundBrush`、胶囊形圆角 `ScrollBarThumbCornerRadius`(4)（= 滑块宽 8 的一半） |
+| 滑块 | `Thumb`，`Margin=2`、色 `ScrollBackgroundBrush`、悬停 / 拖动为 `ScrollHoverBackgroundBrush`、胶囊形圆角 `ScrollBarThumbCornerRadius`(4)（= 滑块宽 8 的一半） |
 | 无箭头 | 两个 `RepeatButton` 用 `DefaultScrollBarPageButton` 样式做成全透明矩形（点轨道翻页仍然有效） |
 | `ScrollViewer` | 底 `Transparent`、前景 `TextPrimaryBrush` |
 | 滚动条厚度 | `ScrollBarThickness`(12)；滑块胶囊形圆角 `ScrollBarThumbCornerRadius`(4)；`ScrollBarGutter`(0,0,12,0) 给 ListBox / TreeView 条目右侧留出等宽空白带（`ui:ScrollViewerHelper.Gutter="True"` 时启用），两个值需保持一致 |
