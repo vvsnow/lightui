@@ -99,12 +99,18 @@
                                 Text="{Binding SelectedFruit, Mode=OneWay}" />
                         </ui:SimpleStackPanel>
 
+                        <ui:ToggleSwitch
+                            IsChecked="{Binding ListBoxGutter, Mode=TwoWay}"
+                            OffContent="滚动条叠在条目上"
+                            OnContent="给滚动条留 12px 空白带" />
+
                         <ListBox
                             Grid.Column="1"
                             MinHeight="40"
                             MaxHeight="140"
                             ItemsSource="{Binding FruitItems}"
-                            SelectedItem="{Binding SelectedFruit}" />
+                            SelectedItem="{Binding SelectedFruit}"
+                            ui:ScrollViewerHelper.Gutter="{Binding ListBoxGutter}" />
                     </ui:SimpleStackPanel>
                 </ui:SimpleStackPanel>
             </Border>

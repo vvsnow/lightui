@@ -511,7 +511,7 @@ public void ShowFramelessDialog()
 |---|---|
 | 容器圆角 | `ContainerCornerRadius`(6)，写在外层 `Border` 上（`ListBox` 没有 `CornerRadius` 属性，只能换模板） |
 | `Padding` | 只作用于内容区（喂给内部 `ScrollViewer`），外层 `Border` 不吃 |
-| 滚动条留白 | `ItemsPresenter` 的 `Margin` = `ScrollBarGutter`(0,0,12,0)，右侧与 `ScrollBarThickness` 等宽：垂直滚动条叠在这条留白上，不压住 `ListBoxItem`，条目宽度也不随滚动条出现/消失而跳变 |
+| 滚动条留白 | 默认 `ItemsPresenter` 的 `Margin` 为 0：条目铺满整宽，垂直滚动条叠在条目右边缘上（宽度稳定）。写 `ui:ScrollViewerHelper.Gutter="True"` 时右侧留出 `ScrollBarGutter`(0,0,12,0) 空白带给滚动条、不压住 `ListBoxItem`；两种状态下条目宽度都不随滚动条出现/消失而跳变 |
 | `ListBoxItem` | `MinHeight` = `ControlHeight`、`Padding` 8,0、`HorizontalContentAlignment=Stretch` |
 | 状态 | 悬停 `ControlHoverBackgroundBrush`、选中 `ControlSelectedBackgroundBrush` |
 
@@ -578,8 +578,8 @@ public void ShowFramelessDialog()
 | 滑块 | `Thumb`，`Margin=2`、色 `ScrollBackgroundBrush`、胶囊形圆角 `ScrollBarThumbCornerRadius`(4)（= 滑块宽 8 的一半） |
 | 无箭头 | 两个 `RepeatButton` 用 `DefaultScrollBarPageButton` 样式做成全透明矩形（点轨道翻页仍然有效） |
 | `ScrollViewer` | 底 `Transparent`、前景 `TextPrimaryBrush` |
-| 滚动条厚度 | `ScrollBarThickness`(12)；滑块胶囊形圆角 `ScrollBarThumbCornerRadius`(4)；`ScrollBarGutter`(0,0,12,0) 给 ListBox / TreeView 条目右侧留出等宽空白带，两个值需保持一致 |
-| `LightUiScrollViewerTemplate` | 内容区（`PART_ScrollContentPresenter`）横跨两列两行，滚动条叠在右侧/底部 `Padding` 留白上，**不占内容宽度** —— 滚动条出现/消失时内容宽度不变；右侧 `Padding` 需 ≥ `ScrollBarThickness`(12) 才不遮内容（ListBox / TreeView 用 `ScrollBarGutter` 留白）；两个 `ScrollBar` 都绑了 `ViewportSize` |
+| 滚动条厚度 | `ScrollBarThickness`(12)；滑块胶囊形圆角 `ScrollBarThumbCornerRadius`(4)；`ScrollBarGutter`(0,0,12,0) 给 ListBox / TreeView 条目右侧留出等宽空白带（`ui:ScrollViewerHelper.Gutter="True"` 时启用），两个值需保持一致 |
+| `LightUiScrollViewerTemplate` | 内容区（`PART_ScrollContentPresenter`）横跨两列两行，滚动条叠在右侧/底部 `Padding` 留白上，**不占内容宽度** —— 滚动条出现/消失时内容宽度不变；右侧 `Padding` 需 ≥ `ScrollBarThickness`(12) 才不遮内容（ListBox / TreeView 默认 `Gutter=false` 时滚动条叠在条目上，写 `ui:ScrollViewerHelper.Gutter="True"` 才用 `ScrollBarGutter` 留白）；两个 `ScrollBar` 都绑了 `ViewportSize` |
 
 ### 5.10 `Menu` / `MenuItem` / `Separator` / `ContextMenu`
 
@@ -652,7 +652,7 @@ VS Code 资源管理器风格的文件树：行高紧凑、每级**只缩进内�
 | 悬停 | `ControlHoverBackgroundBrush`，触发器用 `SourceName="Bd"` 只看本行（`TreeViewItem.IsMouseOver` 在子项上恒为 `True`） |
 | 展开箭头 | 共享 `ChevronDownGeometry`：收起旋转 `-90°`，展开 `0°`；叶子不显示箭头，但保留 16px 列保证同级文字对齐 |
 | 全宽高亮 | 子项容器不右移，缩进由 `TreeViewIndentConverter` 按层级算到行内容上 |
-| 滚动条留白 | `ItemsPresenter` 的 `Margin` = `ScrollBarGutter`(0,0,12,0)：垂直滚动条叠在右侧留白上，不压住行背景，行宽度也不随滚动条出现/消失而跳变 |
+| 滚动条留白 | 默认 `ItemsPresenter` 的 `Margin` 为 0：行铺满整宽，垂直滚动条叠在行右边缘上（宽度稳定）。写 `ui:ScrollViewerHelper.Gutter="True"` 时右侧留出 `ScrollBarGutter`(0,0,12,0) 空白带给滚动条、不压住行背景；两种状态下行宽度都不随滚动条出现/消失而跳变 |
 
 ```xml
 <!-- 行高 / 缩进都在 TreeView 上设置一次即可 -->
@@ -955,6 +955,7 @@ VS Code 资源管理器风格的文件树：行高紧凑、每级**只缩进内�
 | | | `ItemPadding` (`Thickness`) | 每行内容的左右内边距（默认 `5,0`），只影响内容、不影响行宽 |
 | | | `Indent` (`double`) | 每级内容缩进（默认 `8`），只影响内容、不影响行宽 |
 | | | `ToggleExpandedOnEnter` (`bool`) | 回车切换当前行展开状态（默认开；写 `False` 关闭） |
+| `ui:ScrollViewerHelper` | `ListBox` / `TreeView` | `Gutter` (`bool`) | 是否在条目右侧留出 `ScrollBarGutter`(12) 空白带给滚动条（默认 `false`：滚动条直接叠在条目上；写 `True`：留白，滚动条叠在留白上）。可继承；两种状态下条目宽度都不随滚动条出现/消失而变 |
 | `ui:FramelessHelper` | `Window` | `IsFrameless` (`bool`) | 挂上无边框逻辑 |
 | | | `CaptionHeight` (`double`) | 标题栏条带高度（DIP），`0` = 按系统度量算 |
 | | | `CloakUntilFirstFrame` (`bool`) | 启动不闪 |

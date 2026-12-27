@@ -34,10 +34,16 @@
                             VerticalScrollBarVisibility="Auto"
                             Template="{DynamicResource LightUiScrollViewerTemplate}"
                             Focusable="False">
-                            <!--  右侧留出 ScrollBarGutter 空白带，垂直滚动条叠在留白上，不压住行背景  -->
-                            <ItemsPresenter Margin="{DynamicResource ScrollBarGutter}" />
+                            <!--  默认不留白：滚动条叠在行右边缘上，宽度稳定；
+                                  ui:ScrollViewerHelper.Gutter="True" 时右侧留出 ScrollBarGutter 空白带，滚动条叠在留白上、不压住行背景 -->
+                            <ItemsPresenter x:Name="ItemsPresenter" Margin="0" />
                         </ScrollViewer>
                     </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="local:ScrollViewerHelper.Gutter" Value="True">
+                            <Setter TargetName="ItemsPresenter" Property="Margin" Value="{DynamicResource ScrollBarGutter}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
                 </ControlTemplate>
             </Setter.Value>
         </Setter>

@@ -15,6 +15,9 @@ internal class CommonControlsViewModel : Screen
 
     public string SelectedFruit { get; set; } = "Apple";
 
+    /// <summary>ListBox 示例的滚动条留白开关（ui:ScrollViewerHelper.Gutter），默认关：滚动条叠在条目上。</summary>
+    public bool ListBoxGutter { get; set; }
+
     /// <summary>TreeView 演示数据：一棵小文件树，图标码点取系统图标字体。</summary>
     public IReadOnlyList<FileNode> FileTree { get; } =
     [
